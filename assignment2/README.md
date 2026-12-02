@@ -4,7 +4,7 @@ Terraform deploys two Amazon Linux 2023 targets. The Ansible inventory discovers
 
 ## Prepare the workstation
 
-Use Packer 1.11.2, Terraform 1.10.3, the AWS CLI, jq, the Session Manager plugin and an Ansible controller with Python 3.10 or later and ansible-core 2.16. Install the collection with `ansible-galaxy collection install -r assignment2/ansible/requirements.yml`, and install boto3 and botocore in the controller environment.
+Use Packer 1.11.2, Terraform 1.10.3, the AWS CLI, jq, the Session Manager plugin and an Ansible controller with Python 3.10 or later and ansible-core 2.17. Install the collection with `ansible-galaxy collection install -r assignment2/ansible/requirements.yml`, and install boto3 and botocore in the controller environment.
 
 The existing state bucket is defined in terraform/backend.hcl with a separate Assignment 2 key. Use a private transfer bucket in us-east-1 with versioning disabled for Ansible module transfers. If your Lab 6 transfer bucket still exists and meets those conditions, it can be reused. Export its name as `ASSIGNMENT2_SSM_BUCKET` and set the GitHub Actions repository variable of the same name.
 
