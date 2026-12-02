@@ -39,7 +39,7 @@ jobs:
           terraform -chdir=assignment2/terraform init -backend=false -input=false
           terraform -chdir=assignment2/terraform validate
           cd assignment2/ansible
-          ansible-playbook --syntax-check -i localhost, site.yml
+          ANSIBLE_INVENTORY_ENABLED=host_list ansible-playbook --syntax-check -i localhost, site.yml
       - name: Configure AWS credentials
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/assignment2' && vars.ASSIGNMENT2_DEPLOY_ON_PUSH == 'true')
         uses: aws-actions/configure-aws-credentials@v4
