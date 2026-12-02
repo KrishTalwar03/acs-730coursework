@@ -28,7 +28,7 @@ jobs:
           terraform_wrapper: false
       - name: Install Ansible and Session Manager
         run: |
-          pip install 'ansible-core==2.16.*' boto3 botocore
+          pip install 'ansible-core==2.17.*' boto3 botocore
           ansible-galaxy collection install -r assignment2/ansible/requirements.yml
           ansible-doc -t connection community.aws.aws_ssm >/dev/null
           curl -fsSL -o /tmp/session-manager.deb https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb
