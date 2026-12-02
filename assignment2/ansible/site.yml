@@ -1,0 +1,6 @@
+---
+- name: Configure the Assignment 2 web service
+  hosts: all
+  become: true
+  roles:
+    - webserver

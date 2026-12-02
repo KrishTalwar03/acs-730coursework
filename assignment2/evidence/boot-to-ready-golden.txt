@@ -1,0 +1,4 @@
+Mode: golden
+Start: EC2 RunInstances returned successfully.
+Stop: first HTTP 200 from the Assignment 2 landing page.
+Elapsed seconds: 22

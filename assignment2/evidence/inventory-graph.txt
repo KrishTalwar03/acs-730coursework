@@ -1,0 +1,8 @@
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--acs730-assignment2-web-2
+  |  |--acs730-assignment2-web-1
+  |--@assignment2_web:
+  |  |--acs730-assignment2-web-2
+  |  |--acs730-assignment2-web-1

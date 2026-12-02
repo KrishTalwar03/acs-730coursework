@@ -1,0 +1,31 @@
+
+PLAY [Configure the Assignment 2 web service] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [acs730-assignment2-web-2]
+ok: [acs730-assignment2-web-1]
+
+TASK [webserver : Install nginx] ***********************************************
+changed: [acs730-assignment2-web-1]
+changed: [acs730-assignment2-web-2]
+
+TASK [webserver : Render the landing page] *************************************
+changed: [acs730-assignment2-web-1]
+changed: [acs730-assignment2-web-2]
+
+TASK [webserver : Install the web service configuration] ***********************
+changed: [acs730-assignment2-web-2]
+changed: [acs730-assignment2-web-1]
+
+TASK [webserver : Start nginx and enable it at boot] ***************************
+changed: [acs730-assignment2-web-1]
+changed: [acs730-assignment2-web-2]
+
+RUNNING HANDLER [webserver : Reload nginx] *************************************
+changed: [acs730-assignment2-web-1]
+changed: [acs730-assignment2-web-2]
+
+PLAY RECAP *********************************************************************
+acs730-assignment2-web-1   : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+acs730-assignment2-web-2   : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
