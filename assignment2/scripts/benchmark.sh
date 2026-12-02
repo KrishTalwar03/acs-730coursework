@@ -27,7 +27,7 @@ if [[ "$mode" == ansible ]]; then
   (
     cd ansible
     export ANSIBLE_INVENTORY_ENABLED=host_list
-    args=(-i "$instance_id," -e ansible_connection=amazon.aws.aws_ssm
+    args=(-i "$instance_id," -e ansible_connection=community.aws.aws_ssm
       -e ansible_aws_ssm_region=us-east-1 -e ansible_remote_tmp=/tmp/.ansible-ssm
       -e "ansible_aws_ssm_bucket_name=$ASSIGNMENT2_SSM_BUCKET")
     for ((attempt = 1; attempt <= 60; attempt++)); do
