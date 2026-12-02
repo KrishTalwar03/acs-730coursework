@@ -1,0 +1,18 @@
+---
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+filters:
+  instance-state-name: running
+  tag:Assignment: assignment2
+  tag:Role: assignment2-converge
+hostnames:
+  - tag:Name
+compose:
+  ansible_host: instance_id
+  ansible_remote_tmp: "'/tmp/.ansible-ssm'"
+  ansible_connection: "'amazon.aws.aws_ssm'"
+  ansible_aws_ssm_region: "'us-east-1'"
+  ansible_aws_ssm_bucket_name: lookup('ansible.builtin.env', 'ASSIGNMENT2_SSM_BUCKET')
+groups:
+  assignment2_web: true

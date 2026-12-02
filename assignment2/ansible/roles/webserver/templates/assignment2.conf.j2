@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+location = /healthz {
+    default_type text/plain;
+    return 200 "ready\n";
+}
