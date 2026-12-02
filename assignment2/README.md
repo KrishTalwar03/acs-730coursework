@@ -28,7 +28,7 @@ cd ../..
 
 Before the first playbook run, confirm the inventory shows two targets and both respond to `ansible assignment2_web -m ansible.builtin.ping` from the Ansible directory. Verify zero changes and zero failures on both hosts in the second run.
 
-Once the workflow is available on the default branch, refresh repository-level AWS session credentials with `bash <(sed 's/\r$//' scripts/refresh-gha-creds.sh) KrishTalwar03/acs-730coursework` before manually dispatching **Assignment 2 deploy**. Capture **pipeline-run.png** after the job succeeds, with Terraform apply and Converge with Ansible visible together under the green job check. Pushes touching assignment2 run validation. A push to the assignment2 branch also deploys when the repository variable ASSIGNMENT2_DEPLOY_ON_PUSH is set to true. Enable it for the evidence run and remove it afterward.
+Once the workflow is available on the default branch, refresh repository-level AWS session credentials with `bash <(sed 's/\r$//' scripts/refresh-gha-creds.sh) KrishTalwar03/acs-730coursework` before manually dispatching **Assignment 2 deploy**. Capture **pipeline-run.png** after the job succeeds, with Terraform apply and Converge with Ansible visible together under the green job check. Pushes touching assignment2 run validation. The playbook syntax check uses a local placeholder; deployment discovers its targets from EC2 tags. A push to the assignment2 branch also deploys when the repository variable ASSIGNMENT2_DEPLOY_ON_PUSH is set to true. Enable it for the evidence run and remove it afterward.
 
 ## Bake and measure from EC2
 
