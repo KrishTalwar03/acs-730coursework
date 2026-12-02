@@ -76,7 +76,8 @@ output "security_group_id" {
 }
 
 output "source_ami" {
-  value = data.aws_ssm_parameter.base_ami.value
+  value     = data.aws_ssm_parameter.base_ami.value
+  sensitive = true
 }
 
 output "subnet_id" {
