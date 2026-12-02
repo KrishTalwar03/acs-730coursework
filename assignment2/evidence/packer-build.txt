@@ -1,0 +1,204 @@
+==> amazon-ebs.web: Prevalidating any provided VPC information
+==> amazon-ebs.web: Prevalidating AMI Name: acs730-assignment2-20261202-175655
+    amazon-ebs.web: Found Image ID: am[instance ID redacted]
+==> amazon-ebs.web: Creating temporary keypair: packer_6b105be7-7c41-0889-c9c5-b5bd94181dd0
+==> amazon-ebs.web: Launching a source AWS instance...
+==> amazon-ebs.web: changing public IP address config to true for instance on subnet "subnet-05d62a9e2c6f57582"
+    amazon-ebs.web: Instance ID: [instance ID redacted]
+==> amazon-ebs.web: Waiting for instance ([instance ID redacted]) to become ready...
+==> amazon-ebs.web: Using SSH communicator to connect: localhost
+==> amazon-ebs.web: Waiting for SSH to become available...
+    amazon-ebs.web: Starting portForwarding session "[instance ID redacted]-qfnsv5898y295eanf36qi8kr8u".
+    amazon-ebs.web: Starting session with SessionId: [instance ID redacted]-qfnsv5898y295eanf36qi8kr8u
+    amazon-ebs.web: Port 8152 opened for sessionId [instance ID redacted]-qfnsv5898y295eanf36qi8kr8u.
+    amazon-ebs.web: Waiting for connections...
+    amazon-ebs.web: Connection accepted for session [[instance ID redacted]-qfnsv5898y295eanf36qi8kr8u]
+==> amazon-ebs.web: Connected to SSH!
+==> amazon-ebs.web: Provisioning with shell script: /tmp/packer-shell3389382220
+    amazon-ebs.web: Amazon Linux 2023 repository                     74 MB/s |  92 MB     00:01
+    amazon-ebs.web: Amazon Linux 2023 Kernel Livepatch repository   1.0 MB/s | 122 kB     00:00
+    amazon-ebs.web: Dependencies resolved.
+    amazon-ebs.web: ================================================================================
+    amazon-ebs.web:  Package                     Arch   Version                   Repository   Size
+    amazon-ebs.web: ================================================================================
+    amazon-ebs.web: Installing:
+    amazon-ebs.web:  python3.11-pip              noarch 22.3.1-2.amzn2023.0.15    amazonlinux 2.8 M
+    amazon-ebs.web: Installing dependencies:
+    amazon-ebs.web:  mpdecimal                   x86_64 2.5.1-3.amzn2023.0.3      amazonlinux 101 k
+    amazon-ebs.web:  python3.11                  x86_64 3.11.18-1.amzn2023.0.1    amazonlinux  28 k
+    amazon-ebs.web:  python3.11-libs             x86_64 3.11.18-1.amzn2023.0.1    amazonlinux 9.7 M
+    amazon-ebs.web:  python3.11-pip-wheel        noarch 22.3.1-2.amzn2023.0.15    amazonlinux 1.4 M
+    amazon-ebs.web:  python3.11-setuptools-wheel noarch 65.5.1-2.amzn2023.0.7     amazonlinux 717 k
+    amazon-ebs.web: Installing weak dependencies:
+    amazon-ebs.web:  libxcrypt-compat            x86_64 4.4.33-7.amzn2023         amazonlinux  92 k
+    amazon-ebs.web:  python3.11-setuptools       noarch 65.5.1-2.amzn2023.0.7     amazonlinux 1.5 M
+    amazon-ebs.web:
+    amazon-ebs.web: Transaction Summary
+    amazon-ebs.web: ================================================================================
+    amazon-ebs.web: Install  8 Packages
+    amazon-ebs.web:
+    amazon-ebs.web: Total download size: 16 M
+    amazon-ebs.web: Installed size: 68 M
+    amazon-ebs.web: Downloading Packages:
+    amazon-ebs.web: (1/8): mpdecimal-2.5.1-3.amzn2023.0.3.x86_64.rp 3.9 MB/s | 101 kB     00:00
+    amazon-ebs.web: (2/8): python3.11-3.11.18-1.amzn2023.0.1.x86_64 1.0 MB/s |  28 kB     00:00
+    amazon-ebs.web: (3/8): libxcrypt-compat-4.4.33-7.amzn2023.x86_6 3.1 MB/s |  92 kB     00:00
+    amazon-ebs.web: (4/8): python3.11-pip-22.3.1-2.amzn2023.0.15.no  57 MB/s | 2.8 MB     00:00
+    amazon-ebs.web: (5/8): python3.11-pip-wheel-22.3.1-2.amzn2023.0  25 MB/s | 1.4 MB     00:00
+    amazon-ebs.web: (6/8): python3.11-setuptools-65.5.1-2.amzn2023.  36 MB/s | 1.5 MB     00:00
+    amazon-ebs.web: (7/8): python3.11-setuptools-wheel-65.5.1-2.amz  18 MB/s | 717 kB     00:00
+    amazon-ebs.web: (8/8): python3.11-libs-3.11.18-1.amzn2023.0.1.x  64 MB/s | 9.7 MB     00:00
+    amazon-ebs.web: --------------------------------------------------------------------------------
+    amazon-ebs.web: Total                                            71 MB/s |  16 MB     00:00
+    amazon-ebs.web: Running transaction check
+    amazon-ebs.web: Transaction check succeeded.
+    amazon-ebs.web: Running transaction test
+    amazon-ebs.web: Transaction test succeeded.
+    amazon-ebs.web: Running transaction
+    amazon-ebs.web:   Preparing        :                                                        1/1
+    amazon-ebs.web:   Installing       : libxcrypt-compat-4.4.33-7.amzn2023.x86_64              1/8
+    amazon-ebs.web:   Installing       : python3.11-pip-wheel-22.3.1-2.amzn2023.0.15.noarch     2/8
+    amazon-ebs.web:   Installing       : python3.11-setuptools-wheel-65.5.1-2.amzn2023.0.7.no   3/8
+    amazon-ebs.web:   Installing       : mpdecimal-2.5.1-3.amzn2023.0.3.x86_64                  4/8
+    amazon-ebs.web:   Installing       : python3.11-3.11.18-1.amzn2023.0.1.x86_64               5/8
+    amazon-ebs.web:   Installing       : python3.11-libs-3.11.18-1.amzn2023.0.1.x86_64          6/8
+    amazon-ebs.web:   Installing       : python3.11-setuptools-65.5.1-2.amzn2023.0.7.noarch     7/8
+    amazon-ebs.web:   Installing       : python3.11-pip-22.3.1-2.amzn2023.0.15.noarch           8/8
+    amazon-ebs.web:   Running scriptlet: python3.11-pip-22.3.1-2.amzn2023.0.15.noarch           8/8
+    amazon-ebs.web:   Verifying        : libxcrypt-compat-4.4.33-7.amzn2023.x86_64              1/8
+    amazon-ebs.web:   Verifying        : mpdecimal-2.5.1-3.amzn2023.0.3.x86_64                  2/8
+    amazon-ebs.web:   Verifying        : python3.11-3.11.18-1.amzn2023.0.1.x86_64               3/8
+    amazon-ebs.web:   Verifying        : python3.11-libs-3.11.18-1.amzn2023.0.1.x86_64          4/8
+    amazon-ebs.web:   Verifying        : python3.11-pip-22.3.1-2.amzn2023.0.15.noarch           5/8
+    amazon-ebs.web:   Verifying        : python3.11-pip-wheel-22.3.1-2.amzn2023.0.15.noarch     6/8
+    amazon-ebs.web:   Verifying        : python3.11-setuptools-65.5.1-2.amzn2023.0.7.noarch     7/8
+    amazon-ebs.web:   Verifying        : python3.11-setuptools-wheel-65.5.1-2.amzn2023.0.7.no   8/8
+    amazon-ebs.web:
+    amazon-ebs.web: Installed:
+    amazon-ebs.web:   libxcrypt-compat-4.4.33-7.amzn2023.x86_64
+    amazon-ebs.web:   mpdecimal-2.5.1-3.amzn2023.0.3.x86_64
+    amazon-ebs.web:   python3.11-3.11.18-1.amzn2023.0.1.x86_64
+    amazon-ebs.web:   python3.11-libs-3.11.18-1.amzn2023.0.1.x86_64
+    amazon-ebs.web:   python3.11-pip-22.3.1-2.amzn2023.0.15.noarch
+    amazon-ebs.web:   python3.11-pip-wheel-22.3.1-2.amzn2023.0.15.noarch
+    amazon-ebs.web:   python3.11-setuptools-65.5.1-2.amzn2023.0.7.noarch
+    amazon-ebs.web:   python3.11-setuptools-wheel-65.5.1-2.amzn2023.0.7.noarch
+    amazon-ebs.web:
+    amazon-ebs.web: Complete!
+    amazon-ebs.web: Collecting ansible-core==2.16.*
+    amazon-ebs.web:   Downloading ansible_core-2.16.20-py3-none-any.whl (2.3 MB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 64.1 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting jinja2>=3.0.0
+    amazon-ebs.web:   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 24.5 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting PyYAML>=5.1
+    amazon-ebs.web:   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 90.6 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting cryptography
+    amazon-ebs.web:   Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 99.6 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting packaging
+    amazon-ebs.web:   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 27.0 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting resolvelib<1.1.0,>=0.5.3
+    amazon-ebs.web:   Downloading resolvelib-1.0.1-py2.py3-none-any.whl (17 kB)
+    amazon-ebs.web: Collecting MarkupSafe>=2.0
+    amazon-ebs.web:   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+    amazon-ebs.web: Collecting cffi>=2.0.0
+    amazon-ebs.web:   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 28.4 MB/s eta 0:00:00
+    amazon-ebs.web: Collecting pycparser
+    amazon-ebs.web:   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+    amazon-ebs.web:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 11.5 MB/s eta 0:00:00
+    amazon-ebs.web: Installing collected packages: resolvelib, PyYAML, pycparser, packaging, MarkupSafe, jinja2, cffi, cryptography, ansible-core
+    amazon-ebs.web: Successfully installed MarkupSafe-3.0.4 PyYAML-6.0.4 ansible-core-2.16.20 cffi-2.1.1 cryptography-51.0.0 jinja2-3.1.6 packaging-26.4 pycparser-3.12 resolvelib-1.0.1
+==> amazon-ebs.web:
+==> amazon-ebs.web: [notice] A new release of pip available: 22.3.1 -> 26.3
+==> amazon-ebs.web: [notice] To update, run: python3.11 -m pip install --upgrade pip
+==> amazon-ebs.web: Provisioning with Ansible...
+    amazon-ebs.web: Creating Ansible staging directory...
+    amazon-ebs.web: Creating directory: /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1
+    amazon-ebs.web: Uploading main Playbook file...
+    amazon-ebs.web: Uploading inventory file...
+    amazon-ebs.web: Uploading role directories...
+    amazon-ebs.web: Creating directory: /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1/roles/webserver
+    amazon-ebs.web: Executing Ansible: cd /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1 &&  /tmp/assignment2-ansible/bin/ansible-playbook /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1/site.yml --extra-vars "packer_build_name=web packer_builder_type=amazon-ebs packer_http_addr=ERR_HTTP_ADDR_NOT_IMPLEMENTED_BY_BUILDER -o IdentitiesOnly=yes" --connection=local -c local -i /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1/packer-provisioner-ansible-local131611539
+    amazon-ebs.web:
+    amazon-ebs.web: PLAY [Configure the Assignment 2 web service] **********************************
+    amazon-ebs.web:
+    amazon-ebs.web: TASK [Gathering Facts] *********************************************************
+==> amazon-ebs.web: [WARNING]: Platform linux on host [IP redacted] is using the discovered Python
+==> amazon-ebs.web: interpreter at /usr/bin/python3.11, but future installation of another Python
+==> amazon-ebs.web: interpreter could change the meaning of that path. See
+==> amazon-ebs.web: https://docs.ansible.com/ansible-
+==> amazon-ebs.web: core/2.16/reference_appendices/interpreter_discovery.html for more information.
+    amazon-ebs.web: ok: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: TASK [webserver : Install nginx] ***********************************************
+    amazon-ebs.web: changed: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: TASK [webserver : Render the landing page] *************************************
+    amazon-ebs.web: changed: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: TASK [webserver : Install the web service configuration] ***********************
+    amazon-ebs.web: changed: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: TASK [webserver : Start nginx and enable it at boot] ***************************
+    amazon-ebs.web: changed: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: RUNNING HANDLER [webserver : Reload nginx] *************************************
+    amazon-ebs.web: changed: [[IP redacted]]
+    amazon-ebs.web:
+    amazon-ebs.web: PLAY RECAP *********************************************************************
+    amazon-ebs.web: [IP redacted]                  : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+    amazon-ebs.web:
+    amazon-ebs.web: Removing staging directory...
+    amazon-ebs.web: Removing directory: /tmp/packer-provisioner-ansible-local/6b105c28-d551-3bea-43f8-2272e2d96cd1
+==> amazon-ebs.web: Provisioning with shell script: /tmp/packer-shell3336145590
+    amazon-ebs.web: <!doctype html>
+    amazon-ebs.web: <html lang="en">
+    amazon-ebs.web: <head>
+    amazon-ebs.web:   <meta charset="utf-8">
+    amazon-ebs.web:   <title>ACS730 Assignment 2</title>
+    amazon-ebs.web: </head>
+    amazon-ebs.web: <body>
+    amazon-ebs.web:   <h1>ACS730 Assignment 2</h1>
+    amazon-ebs.web:   <p>The Assignment 2 web service is ready.</p>
+    amazon-ebs.web: </body>
+    amazon-ebs.web: </html>
+==> amazon-ebs.web: Trying to remove ephemeral keys from authorized_keys files
+==> amazon-ebs.web: Stopping the source instance...
+    amazon-ebs.web: Stopping instance
+==> amazon-ebs.web: Waiting for the instance to stop...
+    amazon-ebs.web: Exiting session with sessionId: [instance ID redacted]-qfnsv5898y295eanf36qi8kr8u.
+==> amazon-ebs.web: Creating AMI acs730-assignment2-20261202-175655 from instance [instance ID redacted]
+==> amazon-ebs.web: Attaching run tags to AMI...
+    amazon-ebs.web: AMI: am[instance ID redacted]
+==> amazon-ebs.web: Waiting for AMI to become ready...
+==> amazon-ebs.web: Skipping Enable AMI deprecation...
+==> amazon-ebs.web: Skipping Enable AMI deregistration protection...
+==> amazon-ebs.web: Adding tags to AMI (am[instance ID redacted])...
+==> amazon-ebs.web: Tagging snapshot: snap-061b959b1f3f06a52
+==> amazon-ebs.web: Creating AMI tags
+    amazon-ebs.web: Adding tag: "Assignment": "assignment2"
+    amazon-ebs.web: Adding tag: "Course": "ACS730"
+    amazon-ebs.web: Adding tag: "Role": "assignment2-golden"
+==> amazon-ebs.web: Creating snapshot tags
+==> amazon-ebs.web: Terminating the source AWS instance...
+==> amazon-ebs.web: Cleaning up any extra volumes...
+==> amazon-ebs.web: No volumes to clean up, skipping
+==> amazon-ebs.web: Deleting temporary keypair...
+==> amazon-ebs.web: Running post-processor:  (type manifest)
+Build 'amazon-ebs.web' finished after 5 minutes 2 seconds.
+
+==> Wait completed after 5 minutes 2 seconds
+
+==> Builds finished. The artifacts of successful builds are:
+--> amazon-ebs.web: AMIs were created:
+us-east-1: am[instance ID redacted]
+
+--> amazon-ebs.web: AMIs were created:
+us-east-1: am[instance ID redacted]
+
+
+Verified golden AMI: ami-0ed22e0c68495fe1b

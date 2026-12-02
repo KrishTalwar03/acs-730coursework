@@ -1,0 +1,24 @@
+acs730-assignment2-web-2 | CHANGED | rc=0 >>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ACS730 Assignment 2</title>
+</head>
+<body>
+  <h1>ACS730 Assignment 2</h1>
+  <p>The Assignment 2 web service is ready.</p>
+</body>
+</html>
+acs730-assignment2-web-1 | CHANGED | rc=0 >>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ACS730 Assignment 2</title>
+</head>
+<body>
+  <h1>ACS730 Assignment 2</h1>
+  <p>The Assignment 2 web service is ready.</p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+roles/webserver/defaults/main.yml
+roles/webserver/handlers/main.yml
+roles/webserver/tasks/main.yml
+roles/webserver/templates/assignment2.conf.j2
+roles/webserver/templates/index.html.j2
