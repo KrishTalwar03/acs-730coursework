@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab4-app-config
+  namespace: lab7
+data:
+  APP_VERSION: "lab7"

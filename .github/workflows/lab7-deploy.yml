@@ -1,0 +1,51 @@
+name: lab7-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab4/**'
+      - 'lab7/k8s/**'
+      - '.github/workflows/lab7-deploy.yml'
+  workflow_dispatch:
+    inputs:
+      exercise_failed_rollout:
+        description: 'Use an unloaded image to demonstrate a failed rollout (lab only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab7-deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, lab7]
+    timeout-minutes: 12
+    env:
+      KUBECONFIG: /etc/lab7/deployer.kubeconfig
+      EXERCISE_FAILURE: ${{ inputs.exercise_failed_rollout }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and load Week 4 image
+        run: |
+          set -euo pipefail
+          image="acs730-lab4:${GITHUB_SHA}"
+          docker build -t "$image" lab4
+          kind load docker-image --name acs730-lab7 "$image"
+      - name: Update deployment and verify the rollout
+        run: |
+          set -euo pipefail
+          test -s "$KUBECONFIG"
+          image="acs730-lab4:${GITHUB_SHA}"
+          if [[ "$EXERCISE_FAILURE" == "true" ]]; then
+            image="acs730-lab4:unloaded-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          fi
+          kubectl -n lab7 set image deployment/lab4-app "app=$image"
+          kubectl -n lab7 rollout status deployment/lab4-app --timeout=120s
