@@ -12,3 +12,13 @@ The rebuild script recreates the kind cluster, builds and loads the Week 4 image
 
 1. **ConfigMap:** I predicted existing Pods would keep LOG_LEVEL=info until replaced. They still printed info after I applied debug; after a rollout restart they printed debug. I restored info and restarted again. Environment values from a ConfigMap are read at container startup.
 2. **LoadBalancer on kind:** I predicted EXTERNAL-IP would remain pending. It stayed pending for two minutes, both endpoints remained listed, and the Service had no events. kind lacks a cloud load balancer controller in this setup; EKS with a configured controller can provision one. I restored the NodePort Service.
+
+## Week 10: Verified deployments
+
+A GitHub-hosted runner cannot reach the kind API or NodePort because both are bound to loopback on the EC2 workstation. Permissions do not create a network route. The GitHub-hosted PR job validates YAML, while the self-hosted job deploys from main.
+
+The lab7-deployer ServiceAccount can patch Deployments and update ConfigMaps, but the checks denied deleting Deployments, reading Secrets, creating Namespaces, and deleting Nodes. The kubelet resolves the APP_TOKEN Secret reference for the Pods; the pipeline cannot directly read that Secret.
+
+A fork PR must never trigger deployment on the self-hosted runner. The deploy job is limited to main, never uses pull_request, and authenticates to Kubernetes with a scoped identity. Residual risk: anyone who can get code onto main can still run commands as ec2-user, which has Docker access and the instance profile. Kubernetes RBAC does not limit host privileges; a disposable runner would reduce that exposure. The lab runner is removed at teardown.
+
+The image update alone does not prove success. A separate rollout status step checks readiness and fails on timeout. The first deploy was green. Changing the readiness path made the rollout time out, while the old Pods kept serving health checks. The first undo selected another broken revision because applying the manifest and setting the image created separate revisions. Undoing to known-good revision 4 restored /healthz and 2/2 replicas. Rollback only fixed the live cluster; this commit fixes the probe in Git.
