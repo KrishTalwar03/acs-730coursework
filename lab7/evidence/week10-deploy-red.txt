@@ -1,0 +1,15 @@
+deploy	Wait for the rollout	﻿2026-12-12T00:58:13.1082853Z ##[group]Run kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+deploy	Wait for the rollout	2026-12-12T00:58:13.1086669Z ^[[36;1mkubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s^[[0m
+deploy	Wait for the rollout	2026-12-12T00:58:13.1110531Z shell: /usr/bin/bash -e {0}
+deploy	Wait for the rollout	2026-12-12T00:58:13.1113161Z env:
+deploy	Wait for the rollout	2026-12-12T00:58:13.1115319Z   CLUSTER: acs730
+deploy	Wait for the rollout	2026-12-12T00:58:13.1116907Z   NS: lab7
+deploy	Wait for the rollout	2026-12-12T00:58:13.1130066Z   DEPLOYMENT: acs730-lab4
+deploy	Wait for the rollout	2026-12-12T00:58:13.1136279Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Wait for the rollout	2026-12-12T00:58:13.1138422Z ##[endgroup]
+deploy	Wait for the rollout	2026-12-12T00:58:13.4264852Z Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+deploy	Wait for the rollout	2026-12-12T00:58:13.4740857Z Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+deploy	Wait for the rollout	2026-12-12T00:58:13.5472129Z Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Wait for the rollout	2026-12-12T00:58:13.5590241Z Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Wait for the rollout	2026-12-12T01:00:13.3400723Z error: timed out waiting for the condition
+deploy	Wait for the rollout	2026-12-12T01:00:13.3423020Z ##[error]Process completed with exit code 1.

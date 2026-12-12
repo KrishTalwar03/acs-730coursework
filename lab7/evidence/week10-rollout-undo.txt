@@ -1,0 +1,29 @@
+=== history before undo ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+4         <none>
+5         <none>
+6         <none>
+
+deployment.apps/acs730-lab4 rolled back
+Waiting for deployment spec update to be observed...
+Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+=== restoring known-good revision 4 ===
+deployment.apps/acs730-lab4 rolled back
+Waiting for deployment "acs730-lab4" rollout to finish: 1 old replicas are pending termination...
+deployment "acs730-lab4" successfully rolled out
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/acs730-lab4   2/2     2            2           38m
+
+NAME                               READY   STATUS        RESTARTS   AGE
+pod/acs730-lab4-67f5756b6c-tn4cw   1/1     Running       0          12m
+pod/acs730-lab4-67f5756b6c-vl7mn   1/1     Running       0          12m
+pod/acs730-lab4-d87fbf6d4-ftt2t    0/1     Terminating   0          2m40s
+/healthz
+{"status":"ok","version":"v1"}
+
