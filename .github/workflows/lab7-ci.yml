@@ -1,0 +1,28 @@
+name: lab7-ci
+
+on:
+  pull_request:
+    paths:
+      - 'lab7/**'
+      - '.github/workflows/lab7-ci.yml'
+      - '.github/workflows/lab7-deploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Kubernetes manifests with kubeconform
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/kubeconform.tar.gz" \
+            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          printf '%s  %s\n' '9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883' \
+            "$RUNNER_TEMP/kubeconform.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/kubeconform.tar.gz" -C "$RUNNER_TEMP" kubeconform
+          "$RUNNER_TEMP/kubeconform" -strict -summary -kubernetes-version 1.31.0 lab7/k8s
+          for script in lab7/scripts/*.sh; do bash -n "$script"; done
