@@ -1,0 +1,19 @@
+defaultRules:
+  create: false
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+grafana:
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+    alerts:
+      enabled: true
+      label: grafana_alert
+      labelValue: "1"
+    datasources:
+      uid: prometheus

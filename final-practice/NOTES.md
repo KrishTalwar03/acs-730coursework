@@ -1,9 +1,4 @@
-# Final Practice -- Notes
+# Final Practice Notes
 
-## Task 5: the monitoring signal
-
-<!-- Replace this line with one sentence naming the signal your alarm or panel
-     watches, and what it would have told you about the broken Deployment in
-     Task 2 had it existed beforehand. -->
-
-TODO
+The Grafana panel tracks desired minus available replicas, so the rejected Deployment would have shown no Deployment data and a Deployment stuck on its readiness probe would have shown a shortfall of two replicas.
+The alert fires on any shortfall lasting two minutes because losing even one of the two replicas reduces redundancy, while a brief readiness delay can occur during startup.

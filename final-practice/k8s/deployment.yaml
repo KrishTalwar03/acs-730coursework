@@ -8,6 +8,7 @@ metadata:
 spec:
   replicas: 2
   revisionHistoryLimit: 5
+  progressDeadlineSeconds: 120
   selector:
     matchLabels:
       app: acs730-web
@@ -19,15 +20,31 @@ spec:
   template:
     metadata:
       labels:
-        app: web
+        app: acs730-web
     spec:
+      securityContext:
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: web
           image: acs730-web:final-practice
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: 8000
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            # Gunicorn creates temporary worker heartbeat files.
+            - name: tmp
+              mountPath: /tmp
           envFrom:
             - configMapRef:
                 name: acs730-web-config
@@ -52,3 +69,7 @@ spec:
             limits:
               cpu: 250m
               memory: 256Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi

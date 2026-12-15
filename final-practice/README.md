@@ -24,6 +24,7 @@ file only tells you what is here.
 
 ```bash
 # Ansible (run from final-practice/ansible)
+set -o pipefail
 ansible-playbook -i inventory/hosts.yml site.yml | tee ../evidence/idempotency-run1.txt
 ansible-playbook -i inventory/hosts.yml site.yml | tee ../evidence/idempotency-run2.txt
 
@@ -37,8 +38,8 @@ kubectl -n acs730-final describe pod -l app=acs730-web
 kubectl -n acs730-final get events --sort-by=.lastTimestamp
 
 # Terraform and the scanner
-cd final-practice/terraform && terraform init -backend=false && terraform validate
-tfsec final-practice/terraform --no-color
+(cd final-practice/terraform && terraform init -backend=false && terraform validate)
+tfsec final-practice/terraform --minimum-severity HIGH --no-color
 ```
 
 `kubectl describe` and `kubectl get events` are where Kubernetes tells you what
@@ -50,3 +51,24 @@ is actually wrong. Read them before you change anything.
 in `.github/workflows/`, not in this folder -- GitHub only reads workflows from
 there. Its `deploy` job runs on your **self-hosted runner**, so that runner has
 to be up before the workflow can do anything.
+
+The `security scan` job blocks deployment on high and critical findings. In
+the course repository's branch rules, add `security scan` as a required status
+check if merges into `main` must also be blocked on that job.
+
+## Monitoring
+
+From the repository root, on the same kind cluster as the application, run the
+following to install Prometheus, kube-state-metrics and Grafana for the panel.
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm upgrade --install acs730-monitoring prometheus-community/kube-prometheus-stack \
+  --version 69.8.2 --namespace acs730-monitoring --create-namespace \
+  --values final-practice/monitoring/values.yaml --wait --timeout 8m
+kubectl -n acs730-monitoring apply -f final-practice/monitoring/grafana.yaml
+kubectl -n acs730-monitoring port-forward svc/acs730-monitoring-grafana 3000:80
+```
+
+In Grafana, open **ACS730 application health** and the linked alert for the
+**Unavailable Deployment replicas** panel.

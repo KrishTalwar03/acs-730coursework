@@ -1,0 +1,58 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────
+  C:\Users\krish\Documents\Codex\2026-12-14\nee\work\baseline\final-practice\terraform\main.tf:83
+────────────────────────────────────────────────────────────────────────────────
+   73    resource "aws_security_group" "app" {
+   ..  
+   83  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   97    }
+────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             1.8175ms
+  parsing              1.4742ms
+  adaptation           1.3104ms
+  checks               2.0901ms
+  total                6.6922ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     12
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               2
+  ignored              4
+  critical             1
+  high                 0
+  medium               0
+  low                  0
+
+  2 passed, 4 ignored, 1 potential problem(s) detected.
+
