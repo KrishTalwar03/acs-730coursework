@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: acs730-web-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  acs730-web.json: |
+    {
+      "uid": "acs730-web",
+      "title": "ACS730 application health",
+      "schemaVersion": 39,
+      "refresh": "30s",
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
+      "panels": [
+        {
+          "id": 1,
+          "type": "timeseries",
+          "title": "Unavailable Deployment replicas",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 0
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "clamp_min(max(kube_deployment_spec_replicas{namespace=\"acs730-final\",deployment=\"acs730-web\"}) - max(kube_deployment_status_replicas_available{namespace=\"acs730-final\",deployment=\"acs730-web\"}), 0)",
+              "legendFormat": "Unavailable replicas"
+            }
+          ]
+        }
+      ]
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: acs730-web-alert
+  labels:
+    grafana_alert: "1"
+data:
+  acs730-web.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: ACS730 application health
+        folder: ACS730
+        interval: 30s
+        rules:
+          - uid: acs730-web-unavailable
+            title: ACS730 Deployment has unavailable replicas
+            condition: B
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'clamp_min(max(kube_deployment_spec_replicas{namespace="acs730-final",deployment="acs730-web"}) - max(kube_deployment_status_replicas_available{namespace="acs730-final",deployment="acs730-web"}), 0)'
+                  instant: true
+                  range: false
+                  refId: A
+              - refId: B
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 0
+                  to: 0
+                model:
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  type: threshold
+                  expression: A
+                  refId: B
+                  conditions:
+                    - evaluator:
+                        type: gt
+                        params: [0]
+                      operator:
+                        type: and
+                      query:
+                        params: [B]
+                      reducer:
+                        type: last
+                        params: []
+                      type: query
+            noDataState: Alerting
+            execErrState: Error
+            for: 2m
+            dashboardUid: acs730-web
+            panelId: 1
+            annotations:
+              summary: Check the Deployment and kube-state-metrics if replicas or telemetry are missing.

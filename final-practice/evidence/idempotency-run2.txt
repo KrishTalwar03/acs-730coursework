@@ -1,0 +1,26 @@
+[WARNING]: Ansible is being run in a world writable directory
+(/home/ec2-user/acs730-final-run/final-practice/ansible), ignoring it as an
+ansible.cfg source. For more information see
+https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-
+world-writable-dir
+
+PLAY [Configure the ACS730 application host] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [workstation]
+
+TASK [Install Apache] **********************************************************
+ok: [workstation]
+
+TASK [Create the release directory] ********************************************
+ok: [workstation]
+
+TASK [Write the landing page] **************************************************
+ok: [workstation]
+
+TASK [Ensure Apache is started and enabled] ************************************
+ok: [workstation]
+
+PLAY RECAP *********************************************************************
+workstation                : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

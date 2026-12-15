@@ -1,0 +1,119 @@
+name: Final Practice Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-practice/**'
+      - '.github/workflows/final-practice-deploy.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-practice-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  policy-gate:
+    name: security scan
+    runs-on: ubuntu-latest
+    env:
+      TFSEC_VERSION: v1.28.14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform validate
+        working-directory: final-practice/terraform
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Install tfsec
+        run: |
+          curl -fsSL -o tfsec \
+            "https://github.com/aquasecurity/tfsec/releases/download/${TFSEC_VERSION}/tfsec-linux-amd64"
+          chmod +x tfsec
+          sudo mv tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: Scan the Terraform
+        run: tfsec final-practice/terraform --minimum-severity HIGH --no-color
+
+  deploy:
+    name: deploy to kubernetes
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: policy-gate
+    runs-on: self-hosted
+    env:
+      KUBECONFIG: /home/ec2-user/.kube/config
+      CLUSTER: acs730
+      NS: acs730-final
+      IMAGE: acs730-web:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t "$IMAGE" final-practice/app
+
+      - name: Load the image into the kind cluster
+        run: kind load docker-image "$IMAGE" --name "$CLUSTER"
+
+      - name: Apply supporting manifests
+        run: |
+          kubectl apply -f final-practice/k8s/namespace.yaml
+          kubectl apply -f final-practice/k8s/configmap.yaml -f final-practice/k8s/service.yaml
+
+      - name: Record the previous Deployment revision
+        id: previous
+        run: |
+          revision=$(kubectl -n "$NS" get deployment acs730-web --ignore-not-found \
+            -o 'jsonpath={.metadata.annotations.deployment\.kubernetes\.io/revision}')
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+      - name: Update the Deployment to this commit's image
+        # Apply the final template in one write so the starter image never creates a revision.
+        run: |
+          set -o pipefail
+          kubectl set image --local -f final-practice/k8s/deployment.yaml "web=$IMAGE" -o yaml |
+            kubectl -n "$NS" apply -f -
+
+      - name: Wait for the Deployment rollout
+        id: rollout
+        run: kubectl -n "$NS" rollout status deployment/acs730-web --timeout=150s
+
+      - name: Smoke test
+        id: smoke
+        run: |
+          timeout 30s bash -c '
+            until curl -fsS --max-time 3 http://localhost:30080/healthz; do
+              sleep 1
+            done
+          '
+
+      - name: Roll back the failed Deployment
+        if: ${{ failure() && (steps.rollout.outcome == 'failure' || steps.smoke.outcome == 'failure') }}
+        env:
+          PREVIOUS_REVISION: ${{ steps.previous.outputs.revision }}
+        run: |
+          if [[ -n "$PREVIOUS_REVISION" ]]; then
+            kubectl -n "$NS" rollout undo deployment/acs730-web --to-revision="$PREVIOUS_REVISION"
+          else
+            echo 'No prior revision was recorded for this Deployment.'
+            kubectl -n "$NS" rollout undo deployment/acs730-web
+          fi
+          kubectl -n "$NS" rollout status deployment/acs730-web --timeout=150s
+
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n "$NS" get pods -o wide
+          kubectl -n "$NS" describe deployment/acs730-web
+          kubectl -n "$NS" logs -l app=acs730-web --tail=50 --all-containers || true
