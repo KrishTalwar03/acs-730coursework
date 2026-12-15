@@ -104,4 +104,7 @@ data:
             dashboardUid: acs730-web
             panelId: 1
             annotations:
+              __dashboardUid__: acs730-web
+              __panelId__: "1"
               summary: Check the Deployment and kube-state-metrics if replicas or telemetry are missing.
+
