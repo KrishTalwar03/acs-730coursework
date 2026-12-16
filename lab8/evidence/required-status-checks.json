@@ -1,0 +1,7 @@
+{
+  "branch": "main",
+  "required_status_check": "tfsec (HIGH and above)",
+  "source": "GitHub Actions",
+  "verified_in": "GitHub Settings > Branches > main",
+  "rule_url": "https://github.com/KrishTalwar03/acs-730coursework/settings/branch_protection_rules/85972891"
+}

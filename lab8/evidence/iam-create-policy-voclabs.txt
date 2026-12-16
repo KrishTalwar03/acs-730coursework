@@ -1,0 +1,3 @@
+Verified identity: voclabs (session and account redacted)
+iam:CreatePolicy succeeded unexpectedly. The temporary policy was unattached, was deleted, and a follow-up GetPolicy returned NoSuchEntity.
+The walkthrough expects an AccessDenied from LabRole. This receipt records the actual voclabs outcome.

@@ -1,0 +1,9 @@
+$ aws iam create-policy --policy-name acs730-lab8-deploy --policy-document file://lab8/policies/lab8-deploy-policy.json
+UTC: 2026-12-16T16:37:56Z
+Caller role verified via STS on the course workstation: LabRole
+CreatePolicy succeeded. AccessDenied was expected in the walkthrough.
+The test policy was never attached and was deleted immediately.
+Cleanup verified: GetPolicy returned NoSuchEntity.
+
+$ aws iam simulate-custom-policy --policy-input-list "$policy_json" --action-names iam:CreatePolicy
+Evaluation result under the proposed policy: explicitDeny.
