@@ -1,0 +1,18 @@
+AWS Academy Lab 8: live AccessDenied under a scoped LabRole session
+
+From the course EC2 workstation, STS verified the existing LabRole instance
+profile. The role then assumed a separate 900-second LabRole session using
+lab8/policies/lab8-deploy-policy.json as its session policy. No policy was
+attached to the underlying LabRole. The ordinary instance profile previously
+allowed the same IAM action, as recorded in iam-create-policy-labrole.txt.
+
+$ aws iam create-policy --policy-name acs730-lab8-scoped-denial-test --policy-document file://lab8/policies/lab8-deploy-policy.json
+
+Account, session identifiers and the AWS authorization details link are redacted.
+
+UTC: 2026-12-16T17:04:09Z
+Current identity: EC2 LabRole instance profile
+Test identity: separate LabRole session restricted by the submitted deploy policy
+
+An error occurred (AccessDenied) when calling the CreatePolicy operation: User: arn:aws:sts::[account-redacted]:assumed-role/LabRole/[session-redacted] is not authorized to perform: iam:CreatePolicy on resource: policy acs730-lab8-scoped-denial-test with an explicit deny in a session policy.
+CreatePolicy exit status: 254
