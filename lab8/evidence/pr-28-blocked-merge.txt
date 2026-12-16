@@ -1,0 +1,8 @@
+Pull request: https://github.com/KrishTalwar03/acs-730coursework/pull/28
+Failing head: 9109e0cc3faa254cd693ef5259eed2a45c9808de
+Failed GitHub Actions job: https://github.com/KrishTalwar03/acs-730coursework/actions/runs/49847129014/job/153596062708?pr=28
+Protected branch: main
+Required check: tfsec (HIGH and above)
+Check source: GitHub Actions
+Observed before pushing the fix: the tfsec check failed, displayed Required, and the Merge pull request button was disabled.
+Screenshot: pr-28-blocked-merge.jpg

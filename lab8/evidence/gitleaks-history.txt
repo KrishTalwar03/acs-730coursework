@@ -1,0 +1,5 @@
+$ gitleaks git . --log-opts=--all --redact=100 --report-format json --report-path lab8/evidence/gitleaks-report.json
+11:39AM INF 72 commits scanned.
+11:39AM INF scan completed in 274ms
+11:39AM INF no leaks found
+gitleaks exit status: 0
