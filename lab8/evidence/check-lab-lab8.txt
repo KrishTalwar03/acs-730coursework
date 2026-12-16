@@ -1,0 +1,21 @@
+Course checker run against the submitted Lab 8 Terraform and full Git history.
+GitHub Actions: https://github.com/KrishTalwar03/acs-730coursework/actions/runs/49855006468/job/153624230578
+Workflow head: c1ba9e10ec3cb094acc78118340deeb56604d924 (verification branch based on 0aa5d59)
+$ bash ./scripts/check-lab.sh lab8
+
+Checking lab8
+
+Required files
+  PASS  lab8/README.md
+
+Mechanical checks
+  PASS  terraform validate (lab8)
+  PASS  tfsec, no HIGH/CRITICAL (lab8)
+
+Repository hygiene
+  PASS  no .pem, credentials or .tfstate in git history
+  PASS  .gitignore covers *.pem
+
+Summary for lab8:  5 pass, 0 fail, 0 missing
+
+Checker exit status: 0
